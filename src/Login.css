@@ -1,0 +1,338 @@
+/* ── Tokens ─────────────────────────────────────────────────────────────── */
+:root {
+  /* Paleta: océano profundo + acento ámbar cálido — cero purple/indigo      */
+  --bg:        #090E18;
+  --accent:    #E8914A;
+  --accent-dk: #D07838;
+  --text:      #EEF1F5;
+  --muted:     rgba(238,241,245,0.42);
+
+  /* Vidrio: fondo + borde diferenciado por lado (ilusión física del vidrio) */
+  --glass-bg:  rgba(255,255,255,0.055);
+  --glass-top: rgba(255,255,255,0.22);   /* borde superior: el más brillante */
+  --glass-bdr: rgba(255,255,255,0.09);   /* lados y fondo: más sutiles       */
+  --glass-in:  rgba(255,255,255,0.08);   /* highlight interno (inset shadow) */
+
+  /* Inputs dentro del vidrio */
+  --inp-bg:    rgba(255,255,255,0.06);
+  --inp-bdr:   rgba(255,255,255,0.10);
+  --inp-focus: rgba(255,255,255,0.18);
+
+  --error:     #F08878;
+
+  /* Tipografía — system font pero con contraste de peso extremo             */
+  --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Monospace para labels: preciso, inesperado, no lo elige ningún template */
+  --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Página ─────────────────────────────────────────────────────────────── */
+.lp {
+  min-height: 100dvh;
+  background: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font);
+  overflow: hidden;
+  position: relative;
+  padding: 1.5rem;
+}
+
+/* ── Fondo geométrico: anillos precisos, no blobs aleatorios ────────────── */
+/* La geometría calculada es la diferencia clave vs vidrio generado por IA  */
+.bg-shape {
+  position: absolute;
+  pointer-events: none;
+  visibility: hidden;    /* GSAP controla con autoAlpha */
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* Anillo 1: grande, arriba-derecha — solo stroke, no relleno */
+.bg-ring {
+  border-radius: 50%;
+  border-style: solid;
+  border-color: rgba(255,255,255,0.05);
+}
+.bg-ring-1 {
+  width: 680px; height: 680px;
+  border-width: 1px;
+  top: -220px; right: -180px;
+}
+/* Anillo 2: mediano, abajo-izquierda — gira en sentido contrario */
+.bg-ring-2 {
+  width: 420px; height: 420px;
+  border-width: 1.5px;
+  border-color: rgba(232,145,74,0.12);  /* tinte ámbar — acento en el fondo */
+  bottom: -140px; left: -100px;
+}
+/* Glow: un único punto de luz ámbar, posicionado con precisión */
+.bg-glow {
+  width: 560px; height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at center,
+    rgba(232,145,74,0.18) 0%,
+    rgba(232,145,74,0.05) 45%,
+    transparent 70%
+  );
+  top: -60px; right: -80px;
+  filter: blur(1px);  /* blur mínimo solo en el glow, no en anillos */
+}
+
+/* ── Card de vidrio esmerilado ──────────────────────────────────────────── */
+.lp-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: clamp(1.75rem, 5vw, 2.5rem);
+  border-radius: 18px;
+
+  /* El vidrio */
+  background: var(--glass-bg);
+  backdrop-filter: blur(32px) saturate(180%) brightness(1.04);
+  -webkit-backdrop-filter: blur(32px) saturate(180%) brightness(1.04);
+
+  /* Borde diferenciado por lado: top más brillante = ilusión de vidrio real */
+  border-top:    1px solid var(--glass-top);
+  border-left:   1px solid var(--glass-bdr);
+  border-right:  1px solid var(--glass-bdr);
+  border-bottom: 1px solid var(--glass-bdr);
+
+  /* Highlight interno + sombra profunda */
+  box-shadow:
+    inset 0 1px 0 var(--glass-in),
+    0 24px 60px rgba(0,0,0,0.55),
+    0 4px 16px rgba(0,0,0,0.35);
+
+  visibility: hidden;   /* GSAP controla */
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* ── Marca ──────────────────────────────────────────────────────────────── */
+.lp-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 2rem;
+  visibility: hidden; opacity: 0; will-change: transform, opacity;
+}
+.brand-mark {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: rgba(232,145,74,0.12);
+  border: 1px solid rgba(232,145,74,0.25);
+  border-radius: 5px;
+  padding: 0.2em 0.45em;
+  line-height: 1;
+}
+.brand-sep {
+  width: 1px; height: 14px;
+  background: var(--glass-bdr);
+  flex-shrink: 0;
+}
+.brand-name {
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ── Título — contraste de peso extremo (skill frontend-design) ─────────── */
+/* font-weight: 200 en serif / sans es el opuesto de lo que elige una IA    */
+.lp-title {
+  font-size: clamp(2rem, 5.5vw, 2.8rem);
+  font-weight: 200;          /* ultra-light: tensión con el resto del UI     */
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  margin-bottom: 1.75rem;
+  visibility: hidden; opacity: 0; will-change: letter-spacing, opacity;
+}
+
+/* ── Error ──────────────────────────────────────────────────────────────── */
+.lp-error {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(240,136,120,0.08);
+  border: 1px solid rgba(240,136,120,0.18);
+  border-radius: 8px;
+  color: var(--error);
+  font-size: 0.8125rem;
+  padding: 0.6rem 0.875rem;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+  visibility: hidden; opacity: 0;
+}
+.error-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--error);
+  flex-shrink: 0;
+}
+
+/* ── Campos ─────────────────────────────────────────────────────────────── */
+.lp-field {
+  margin-bottom: 1.125rem;
+  visibility: hidden; opacity: 0; will-change: transform, opacity;
+}
+.lp-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+/* Labels en monospace — preciso, editorial, inesperado */
+.lp-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+.lp-label-row .lp-label { margin-bottom: 0; }
+
+/* Input con vidrio propio dentro del card */
+.lp-input-wrap { position: relative; }
+.lp-input {
+  width: 100%;
+  background: var(--inp-bg);
+  border: 1px solid var(--inp-bdr);
+  border-radius: 9px;
+  padding: 0.7rem 1rem;
+  font-size: 16px;        /* mínimo 16px → sin zoom en iOS                  */
+  color: var(--text);
+  font-family: var(--font);
+  outline: none;
+  min-height: 44px;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: border-color 0.22s, background 0.22s, box-shadow 0.22s;
+}
+.lp-input::placeholder { color: rgba(255,255,255,0.18); }
+.lp-input:focus {
+  border-color: var(--inp-focus);
+  background: rgba(255,255,255,0.09);
+  box-shadow: 0 0 0 3px rgba(232,145,74,0.15), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+/* Focus ring accesible */
+.lp-input:focus-visible { outline: none; }
+
+/* ── Botón "Olvidaste?" ─────────────────────────────────────────────────── */
+.lp-forgot {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.lp-forgot:hover { color: var(--accent); }
+
+/* ── Botón principal: sólido, sin gradiente, border-radius preciso ───────── */
+.lp-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 1.25rem;
+  margin-top: 0.375rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  color: #0a0804;
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  visibility: hidden; opacity: 0; will-change: transform, opacity;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.22s;
+}
+.lp-btn:hover:not(:disabled) { background: var(--accent-dk); }
+.lp-btn:disabled { cursor: not-allowed; }
+
+.lp-arrow {
+  font-size: 1.1rem;
+  display: inline-block;
+  will-change: transform;
+}
+
+/* Spinner — solo transform (gsap-performance) */
+.lp-spinner {
+  display: inline-block;
+  width: 17px; height: 17px;
+  border: 2px solid rgba(10,8,4,0.25);
+  border-top-color: #0a0804;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.lp-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  visibility: hidden; opacity: 0;
+}
+/* Botón disfrazado de link para el register */
+.lp-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  transition: color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.lp-link:hover { color: var(--text); }
+
+/* ── Mobile ─────────────────────────────────────────────────────────────── */
+@media (max-width: 639px) {
+  .bg-ring-1 { width: 400px; height: 400px; top: -160px; right: -120px; }
+  .bg-ring-2 { width: 280px; height: 280px; bottom: -80px; left: -60px; }
+  .bg-glow   { width: 340px; height: 340px; }
+}
+
+/* ── prefers-reduced-motion ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .lp-card, .lp-title, .lp-brand, .lp-error, .lf {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: none !important;
+    letter-spacing: inherit !important;
+    will-change: auto !important;
+  }
+  .bg-shape { animation: none !important; }
+  .lp-spinner { animation: none; }
+}

@@ -1,0 +1,314 @@
+/* Leaflet override — el container del mapa necesita altura explícita */
+.mm-map .leaflet-container { height: 100%; }
+
+/* ── Página ── */
+.mm-page {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: #0F0E0C;
+  color: #F0EDE8;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+/* ── Header ── */
+.mm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1rem 0.5rem;
+  flex-shrink: 0;
+}
+.mm-back {
+  background: none;
+  border: none;
+  color: #E8914A;
+  font-family: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  -webkit-tap-highlight-color: transparent;
+}
+.mm-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+  flex: 1;
+}
+.mm-header-end { width: 60px; }
+
+/* ── Selector de capa ── */
+.mm-layer-bar {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0 1rem 0.45rem;
+  flex-shrink: 0;
+}
+.mm-layer-btn {
+  flex: 1;
+  min-height: 34px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  color: rgba(240,237,232,0.6);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.mm-layer-btn.active {
+  background: rgba(232,145,74,0.14);
+  border-color: rgba(232,145,74,0.4);
+  color: #E8914A;
+}
+
+/* ── Barra de búsqueda ── */
+.mm-search-wrap {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0 1rem 0.45rem;
+  flex-shrink: 0;
+}
+.mm-search-input {
+  flex: 1;
+  min-height: 36px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 8px;
+  color: #F0EDE8;
+  font-family: inherit;
+  font-size: 0.82rem;
+  padding: 0 0.75rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.mm-search-input:focus { border-color: rgba(232,145,74,0.5); }
+.mm-search-input::placeholder { color: rgba(240,237,232,0.3); }
+.mm-search-btn {
+  min-width: 36px;
+  min-height: 36px;
+  background: rgba(232,145,74,0.15);
+  border: 1px solid rgba(232,145,74,0.3);
+  border-radius: 8px;
+  color: #E8914A;
+  font-size: 0.9rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mm-search-btn:disabled { opacity: 0.5; }
+
+/* ── Resultados de búsqueda ── */
+.mm-search-results {
+  flex-shrink: 0;
+  background: #1A1916;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  max-height: 38vh;
+  overflow-y: auto;
+}
+.mm-search-result {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1rem;
+  background: none;
+  border: none;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  color: #F0EDE8;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mm-search-result:active { background: rgba(255,255,255,0.05); }
+.mm-result-name {
+  font-size: 0.82rem;
+  font-weight: 500;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mm-result-type {
+  font-size: 0.65rem;
+  color: rgba(240,237,232,0.4);
+  text-transform: capitalize;
+  flex-shrink: 0;
+}
+.mm-search-close {
+  width: 100%;
+  padding: 0.6rem 1rem;
+  background: none;
+  border: none;
+  color: rgba(240,237,232,0.4);
+  font-family: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+  text-align: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Hint NDVI ── */
+.mm-ndvi-hint {
+  font-size: 0.68rem;
+  color: rgba(240,237,232,0.5);
+  text-align: center;
+  padding: 0 1rem 0.35rem;
+  flex-shrink: 0;
+}
+
+/* ── Instrucción mapa ── */
+.mm-map-hint {
+  font-size: 0.72rem;
+  color: rgba(240,237,232,0.45);
+  text-align: center;
+  padding: 0 1rem 0.4rem;
+  flex-shrink: 0;
+  letter-spacing: 0.01em;
+}
+
+/* ── Mapa ── */
+.mm-map {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: #1A1916;
+  /* el cursor de crosshair indica que el mapa es clicable */
+  cursor: crosshair;
+}
+
+/* ── Panel inferior ── */
+.mm-panel {
+  flex-shrink: 0;
+  background: #1A1916;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding: 0.9rem 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* ── Métricas: X m × N surcos = Y m ── */
+.mm-metrics {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.mm-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+}
+.mm-metric-val {
+  font-size: 1.35rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #F0EDE8;
+  line-height: 1.1;
+}
+.mm-metric-lbl {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(240,237,232,0.4);
+}
+.mm-metric-sep {
+  font-size: 1.25rem;
+  font-weight: 200;
+  color: rgba(240,237,232,0.3);
+  padding-bottom: 0.9rem;
+}
+.mm-total .mm-total-val { color: #E8914A; }
+
+/* ── Contador de surcos ── */
+.mm-surcos-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+}
+.mm-surcos-btn {
+  width: 28px;
+  height: 28px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  color: #F0EDE8;
+  font-size: 1rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.mm-surcos-btn:active { opacity: 0.7; }
+.mm-surcos-input {
+  width: 46px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 6px;
+  color: #F0EDE8;
+  font-family: inherit;
+  font-size: 1.15rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  -webkit-appearance: none;
+  padding: 0.2rem 0;
+  height: 28px;
+}
+
+/* ── Fila de controles ── */
+.mm-actions-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.mm-ctrl-btn {
+  flex: 1;
+  min-height: 40px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 10px;
+  color: rgba(240,237,232,0.7);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.15s;
+}
+.mm-ctrl-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+.mm-ctrl-btn:not(:disabled):active { opacity: 0.7; }
+
+/* ── Botón confirmar ── */
+.mm-confirm-btn {
+  width: 100%;
+  min-height: 52px;
+  background: #E8914A;
+  border: none;
+  border-radius: 12px;
+  color: #0F0E0C;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  letter-spacing: 0.02em;
+  transition: opacity 0.15s;
+}
+.mm-confirm-btn:disabled {
+  background: rgba(255,255,255,0.08);
+  color: rgba(240,237,232,0.3);
+  cursor: not-allowed;
+}
+.mm-confirm-btn:not(:disabled):active { opacity: 0.85; }

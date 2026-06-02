@@ -1,0 +1,502 @@
+/* ── Tokens ── */
+:root {
+  --clr-bg:       #212121;
+  --clr-surface:  #1A1916;
+  --clr-accent:   #E8914A;
+  --clr-accent-dk:#C97A38;
+  --clr-green:    #4ADE80;
+  --clr-red:      #EF4444;
+  --clr-warn:     #FBBF24;
+  --clr-text:     #F0EDE8;
+  --clr-muted:    rgba(240,237,232,0.5);
+  --clr-border:   rgba(255,255,255,0.08);
+}
+
+/* ── Página ── */
+.tm-page {
+  min-height: 100dvh;
+  background: var(--clr-bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 1.25rem 6rem;
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--clr-text);
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* ── Header ── */
+.tm-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 0 1rem;
+}
+.tm-brand {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--clr-accent);
+}
+.tm-date {
+  font-size: 0.8125rem;
+  color: var(--clr-muted);
+  text-transform: capitalize;
+}
+
+/* ── Panel Cuartel + Campo ── */
+.tm-fields-panel {
+  width: 100%;
+  display: flex;
+  background: var(--clr-surface);
+  border: 1px solid var(--clr-border);
+  border-radius: 14px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: border-color 0.2s;
+}
+.tm-fields-panel:focus-within {
+  border-color: rgba(232,145,74,0.45);
+}
+.tm-field-cell {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 1rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.tm-field-divider {
+  width: 1px;
+  background: var(--clr-border);
+  align-self: stretch;
+  flex-shrink: 0;
+}
+.tm-field-label {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--clr-muted);
+}
+.tm-field-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  font-size: 0.975rem;
+  font-weight: 500;
+  color: var(--clr-text);
+  font-family: inherit;
+  min-height: 28px;
+  -webkit-appearance: none;
+}
+.tm-field-input::placeholder { color: rgba(255,255,255,0.2); }
+.tm-field-input:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ── Anillo circular + reloj ── */
+.tm-clock-wrap {
+  position: relative;
+  width: min(280px, 82vw);
+  height: min(280px, 82vw);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.5rem auto 1rem;
+  will-change: transform;
+}
+
+/* SVG del anillo */
+.tm-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);   /* empieza desde las 12 */
+}
+.tm-ring-track {
+  fill: none;
+  stroke: rgba(255,255,255,0.07);
+  stroke-width: 7;
+}
+.tm-ring-fill {
+  fill: none;
+  stroke: var(--clr-accent);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 540.35;
+  stroke-dashoffset: 540.35;   /* empieza vacío */
+  transition: stroke-dashoffset 0.9s ease, stroke 0.3s;
+}
+.tm-ring-fill.ring-warn { stroke: var(--clr-warn); }
+.tm-ring-fill.ring-full { stroke: var(--clr-red);  }
+
+/* Contenido del reloj sobre el anillo */
+.tm-clock-inner {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+.tm-clock {
+  font-size: clamp(2.6rem, 13vw, 4.5rem);
+  font-weight: 200;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  font-family: 'Roboto', 'SF Mono', monospace;
+}
+.tm-clock-wrap.tm-warn .tm-clock { color: var(--clr-warn); }
+
+.tm-clock-sub { min-height: 1.4rem; }
+.tm-clock-idle { font-size: 0.7rem; color: var(--clr-muted); letter-spacing: 0.06em; }
+
+.tm-paused-badge,
+.tm-warn-badge,
+.tm-stop-badge,
+.tm-running-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.25em 0.6em;
+  border-radius: 999px;
+}
+.tm-paused-badge  { background: rgba(251,191,36,0.15);  color: var(--clr-warn); }
+.tm-warn-badge    { background: rgba(251,191,36,0.15);  color: var(--clr-warn); }
+.tm-running-badge { background: rgba(232,145,74,0.12);  color: var(--clr-accent); }
+.tm-stop-badge    { background: rgba(239,68,68,0.15);   color: var(--clr-red); animation: pulse 1s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity:1 } 50% { opacity:0.4 } }
+
+/* ── Barra de progreso ── */
+.tm-progress-wrap { width: 100%; margin-bottom: 1.75rem; }
+.tm-progress-track {
+  position: relative;
+  height: 8px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 999px;
+  overflow: visible;
+}
+.tm-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--clr-accent);
+  transition: width 0.9s ease, background 0.3s;
+  box-shadow: 0 0 10px rgba(232,145,74,0.4);
+}
+.tm-progress-fill.warn { background: var(--clr-warn); box-shadow: 0 0 10px rgba(251,191,36,0.4); }
+.tm-progress-fill.full { background: var(--clr-red);  box-shadow: 0 0 10px rgba(239,68,68,0.4); }
+
+.tm-mark {
+  position: absolute;
+  top: -5px;
+  width: 2px;
+  height: 18px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 1px;
+}
+.tm-mark-730 { left: calc(7.5 / 8 * 100%); }
+.tm-mark-800 { left: calc(100% - 2px); }
+
+.tm-progress-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.5rem;
+  font-size: 0.625rem;
+  color: var(--clr-muted);
+  letter-spacing: 0.05em;
+}
+
+/* ── Botones ── */
+.tm-btn {
+  width: 100%;
+  min-height: 60px;
+  border: none;
+  border-radius: 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s, transform 0.1s;
+  will-change: transform;
+}
+.tm-btn:active { transform: scale(0.97); }
+
+.tm-btn-start {
+  background: var(--clr-green);
+  color: #052e16;
+  box-shadow: 0 4px 24px rgba(74,222,128,0.3);
+}
+.tm-btn-start:disabled {
+  background: var(--clr-surface);
+  color: var(--clr-muted);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.tm-actions { display: flex; gap: 0.75rem; width: 100%; }
+.tm-btn-pause {
+  flex: 1;
+  background: rgba(251,191,36,0.12);
+  color: var(--clr-warn);
+  border: 1px solid rgba(251,191,36,0.25);
+}
+.tm-btn-pause.resuming {
+  background: rgba(74,222,128,0.1);
+  color: var(--clr-green);
+  border-color: rgba(74,222,128,0.25);
+}
+.tm-btn-stop {
+  flex: 1.5;
+  background: var(--clr-red);
+  color: #fff;
+  box-shadow: 0 4px 24px rgba(239,68,68,0.3);
+}
+
+/* ── Área anillo + botón lápiz ── */
+.tm-ring-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* ── Botón editar tiempo (a la derecha del anillo) ── */
+.tm-edit-time-btn {
+  flex-shrink: 0;
+  background: rgba(232,145,74,0.12);
+  border: 1px solid rgba(232,145,74,0.35);
+  border-radius: 999px;
+  color: var(--clr-accent);
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.tm-edit-time-btn:active {
+  background: rgba(232,145,74,0.28);
+  border-color: rgba(232,145,74,0.6);
+  transform: scale(0.93);
+}
+
+/* ── Modal editar tiempo ── */
+.tm-timeedit-overlay {
+  /* reset estilos nativos del <dialog> */
+  border: none;
+  padding: 0;
+  background: rgba(0,0,0,0.6);
+  /* ocupa toda la pantalla como overlay */
+  position: fixed;
+  inset: 0;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tm-timeedit-card {
+  background: #1A1916;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 1.5rem 1.25rem 1.25rem;
+  width: 100%;
+  max-width: 300px;
+}
+.tm-timeedit-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(240,237,232,0.45);
+  text-align: center;
+  margin-bottom: 1.25rem;
+}
+.tm-timeedit-inputs {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.tm-timeedit-field {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.tm-timeedit-lbl {
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(240,237,232,0.4);
+}
+.tm-timeedit-input {
+  width: 80px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 0.75rem 0.5rem;
+  font-size: 2rem;
+  font-weight: 200;
+  color: var(--clr-text);
+  font-family: 'Roboto', monospace;
+  text-align: center;
+  outline: none;
+  -webkit-appearance: none;
+  transition: border-color 0.2s;
+}
+.tm-timeedit-input:focus { border-color: var(--clr-accent); }
+.tm-timeedit-sep {
+  font-size: 2rem;
+  font-weight: 200;
+  color: rgba(240,237,232,0.3);
+  padding-bottom: 0.6rem;
+}
+.tm-timeedit-confirm {
+  width: 100%;
+  min-height: 50px;
+  background: var(--clr-accent);
+  border: none;
+  border-radius: 12px;
+  color: #1a0e00;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  -webkit-tap-highlight-color: transparent;
+}
+.tm-timeedit-confirm:active { opacity: 0.85; }
+
+.tm-hint {
+  margin-top: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--clr-muted);
+  text-align: center;
+}
+.tm-history-link {
+  margin-top: auto;
+  padding-top: 1.75rem;
+  background: none;
+  border: none;
+  color: var(--clr-accent);
+  font-family: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+/* ── Botón Medir Campo ── */
+.tm-medir-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 0.75rem;
+  height: 36px;
+  background: rgba(74,222,128,0.07);
+  border: 1px solid rgba(74,222,128,0.22);
+  border-radius: 999px;
+  color: rgba(240,237,232,0.72);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.15s, border-color 0.15s;
+  margin-bottom: 0.5rem;
+}
+.tm-medir-btn:active {
+  background: rgba(74,222,128,0.14);
+  border-color: rgba(74,222,128,0.4);
+}
+
+/* ── Chip de medición confirmada ── */
+.tm-measured-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(232,145,74,0.1);
+  border: 1px solid rgba(232,145,74,0.3);
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+  max-width: 100%;
+}
+.tm-measured-icon { font-size: 0.85rem; }
+.tm-measured-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #E8914A;
+  flex: 1;
+}
+.tm-measured-clear {
+  background: none;
+  border: none;
+  color: rgba(240,237,232,0.35);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ── Chip de ubicación GPS ── */
+.tm-gps-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: rgba(74,222,128,0.07);
+  border: 1px solid rgba(74,222,128,0.2);
+  border-radius: 999px;
+  color: rgba(240,237,232,0.78);
+  font-size: 0.7rem;
+  text-decoration: none;
+  max-width: 100%;
+  overflow: hidden;
+  transition: background 0.15s, border-color 0.15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.tm-gps-chip:active {
+  background: rgba(74,222,128,0.14);
+  border-color: rgba(74,222,128,0.4);
+}
+.tm-gps-text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 1;
+  min-width: 0;
+}
+.tm-gps-acc {
+  flex-shrink: 0;
+  color: rgba(240,237,232,0.3);
+  font-size: 0.65rem;
+}
+
+/* ── Tablet / Desktop ── */
+@media (min-width: 481px) {
+  .tm-page         { padding: 0 2rem 6rem; }
+  .tm-clock-wrap   { width: min(320px, 82vw); height: min(320px, 82vw); }
+  .tm-fields-panel { margin-bottom: 1.5rem; }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "WorkApp — Control de Jornada",
+  "short_name": "WorkApp",
+  "description": "Reloj de jornada laboral con cálculo de metros y reportes",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0F0E0C",
+  "theme_color": "#E8914A",
+  "orientation": "portrait",
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
